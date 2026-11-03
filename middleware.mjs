@@ -5,7 +5,10 @@
 // (one-page). Se mantienen aparte aviso-legal y politica-privacidad,
 // que no son contenido de catálogo sino páginas legales propias del
 // sitio. Cualquier otra URL antigua que ya no forme parte del
-// sitemap actual debe redirigir a la home en vez de dar un 404.
+// sitemap actual debe redirigir a la home en vez de dar un 404. El blog
+// (/blog y /blog/<slug>) también se deja pasar.
+//
+// Las redirecciones que sí funcionan en producción están en vercel.json.
 //
 // El matcher de abajo excluye /api/* y cualquier ruta con extensión
 // (archivos estáticos: .css, .js, .png, .svg, etc.), así que esta
@@ -22,7 +25,7 @@
 
 import { next } from '@vercel/functions'
 
-const KEEP_PATHS = new Set(['/aviso-legal', '/politica-privacidad'])
+const KEEP_PATHS = new Set(['/aviso-legal', '/politica-privacidad', '/blog'])
 
 function normalize(pathname) {
   if (pathname.length > 1 && pathname.endsWith('/')) {
@@ -35,7 +38,7 @@ export default function middleware(request) {
   const url = new URL(request.url)
   const normalized = normalize(url.pathname)
 
-  if (normalized === '' || normalized === '/' || KEEP_PATHS.has(normalized)) {
+  if (normalized === '' || normalized === '/' || KEEP_PATHS.has(normalized) || normalized.startsWith('/blog/')) {
     return next()
   }
 

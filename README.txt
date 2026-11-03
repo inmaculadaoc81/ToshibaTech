@@ -203,3 +203,15 @@ CORRECCIÓN DE DOMINIO (confirmado por el cliente):
 - Corregido a informaticoschamberi.com.es en canonical, og:url,
   JSON-LD (@id del negocio y del provider del Service, campo "url"),
   sitemap.xml y robots.txt.
+
+BLOG (/blog):
+- Los artículos NO viven en este repositorio: los genera y aprueba el agente
+  SEO de Kelatos (Agentes V2 → organización «ToshibaTech Chamberí», clave
+  toshibachamberi; la organización «ToshibaTech» es la de hpexpert.es) y se leen
+  en vivo de la API pública de Kelatos, sin token:
+  https://db.affirmatechnology.com/kelatos-api/publico/blog?org=toshibachamberi
+- api/blog.js + lib/blog.js generan /blog y /blog/<slug> en el servidor.
+- api/sitemap.js genera /sitemap.xml (se eliminó el sitemap.xml estático).
+- Estilos en assets/blog.css. Enlace «Blog» en el menú y en el pie.
+- vercel.json redirige a la home las URLs antiguas (middleware.mjs no llega a
+  ejecutarse en producción); el blog y las páginas legales quedan fuera.
